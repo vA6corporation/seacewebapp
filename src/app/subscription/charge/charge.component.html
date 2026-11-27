@@ -1,0 +1,58 @@
+<div class="container">
+    <div class="d-flex mb-3">
+        <mat-card class="w-100">
+            <mat-card-header>
+                <mat-card-title>Importe a pagar</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <mat-list>
+                    <mat-list-item>
+                        <span matListItemTitle>Plan {{ group.planTypeLabel }}</span>
+                        <span>S/ {{ $chargePlan().toFixed(2) }}</span>
+                    </mat-list-item>
+                    @if ($users().length) {
+                    <mat-list-item>
+                      <span matListItemTitle>Usuarios adicionales ({{ $users().length }})</span>
+                        <span>S/ {{ $chargeUsers().toFixed(2) }}</span>
+                    </mat-list-item>
+                    }
+                    <mat-list-item>
+                        <span matListItemTitle>Impuestos (18%)</span>
+                        <span>S/ {{ $igv().toFixed(2) }}</span>
+                    </mat-list-item>
+                    <mat-list-item>
+                        <span matListItemTitle><b>Importe total</b></span>
+                        <span>S/ {{ $charge().toFixed(2) }}</span>
+                    </mat-list-item>
+                </mat-list>
+            </mat-card-content>
+        </mat-card>
+        <span class="px-2"></span>
+        <mat-card class="w-100">
+            <mat-card-header>
+                <mat-card-title>Medios de pago</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <mat-list>
+                    <mat-list-item>
+                        <span matListItemTitle>Banco de credito BCP</span>
+                        <span matListItemLine>Cta: 3558030336061</span>
+                        <span>CCI: 00235500803033606166</span>
+                    </mat-list-item>
+                    <mat-list-item>
+                        <span matListItemTitle>Yape</span>
+                        <span>959 316 356</span>
+                    </mat-list-item>
+                </mat-list>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <mat-card class="w-100">
+        <mat-card-content>
+            <p class="text-center mb-0">Todas las cuentas a estan a nombre de la empresa</p>
+            <p class="text-center mb-0"><b>KRAMVI BUSINESS INTELLIGENCE E.I.R.L.</b></p>
+            <p class="text-center">Contacte al soporte tecnico: 930 430 929</p>
+        </mat-card-content>
+    </mat-card>
+</div>

@@ -1,0 +1,25 @@
+<div class="container">
+    <form [formGroup]="formGroup" autocomplete="off">
+        <div class="d-flex">
+            <mat-form-field appearance="fill">
+                <mat-label>Mes</mat-label>
+                <mat-select formControlName="monthIndex" (selectionChange)="fetchData()">
+                    @for (month of months; track month.index) {
+                    <mat-option [value]="month.index">{{ month.label }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Año</mat-label>
+                <mat-select formControlName="year" (selectionChange)="fetchData()">
+                    @for (year of years; track year) {
+                        <mat-option [value]="year">{{ year }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </form>
+    <div>
+        <canvas #adjudicatedChart width="300" height="300"></canvas>
+    </div>
+</div>

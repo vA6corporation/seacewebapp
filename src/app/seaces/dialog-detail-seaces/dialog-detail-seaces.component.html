@@ -1,0 +1,79 @@
+@let seace = $seace();
+@if (seace) {
+<h2 mat-dialog-title>Detalles</h2>
+<div mat-dialog-content>
+    <mat-list>
+        <mat-list-item class="px-0">
+            <span matListItemTitle>Nomenclatura</span>
+            <span matListItemLine>{{ seace.nomenclature }}</span>
+            <div matListItemMeta class="h-100 py-3">
+                <button mat-icon-button type="button" (click)="onClickCopy()" [cdkCopyToClipboard]="seace.nomenclature">
+                    <mat-icon>content_copy</mat-icon>
+                </button>
+            </div>
+        </mat-list-item>
+        <mat-list-item class="px-0">
+            <span matListItemTitle>ID Convocatoria</span>
+            <span>{{ seace.idProcess }}</span>
+        </mat-list-item>
+        <mat-list-item class="px-0">
+            <span matListItemTitle>Beneficiario</span>
+            <span>{{ seace.convener }}</span>
+        </mat-list-item>
+        <mat-list-item class="px-0">
+            <span matListItemTitle>Usuario asignado</span>
+            <span>{{ seace.followup?.assignedUser?.firstName || 'NINGUNO' | uppercase }}</span>
+        </mat-list-item>
+        <mat-list-item class="px-0">
+            <span matListItemTitle>F. de publicacion</span>
+            <span>{{ seace.publishedAt | date: 'dd MMM yyyy' }}</span>
+        </mat-list-item>
+        @if (seace.followup) {
+            <mat-divider></mat-divider>
+            <mat-list-item class="px-0">
+                <span matListItemTitle><b>Contacto</b></span>
+                <span>{{ seace.followup.name || 'NINGUNO' }}</span>
+            </mat-list-item>
+            <mat-list-item class="px-0">
+                <span matListItemTitle><b>Celular</b></span>
+                <span>{{ seace.followup.phone || 'NINGUNO' }}</span>
+            </mat-list-item>
+            <mat-list-item class="px-0">
+                <span matListItemTitle><b>Email</b></span>
+                <span>{{ seace.followup.email || 'NINGUNO' }}</span>
+            </mat-list-item>
+            <mat-list-item class="px-0">
+                <span matListItemTitle><b>Observacion</b></span>
+                <span>{{ seace.followup.observation || 'NINGUNO' }}</span>
+            </mat-list-item>
+        }
+        <mat-list-item class="px-0">
+            <span matListItemTitle><b>F. ultima modificacion</b></span>
+            <span>{{ seace.updatedAt | date: 'medium' }}</span>
+        </mat-list-item>
+    </mat-list>
+    <mat-divider></mat-divider>
+    <div class="pb-3"></div>
+    <h2 class="mat-title-medium">Postor</h2>
+    <mat-list role="list">
+        @for (winner of seace.winners; track $index) {
+        <mat-list-item role="listitem" class="px-0">{{ winner }}</mat-list-item>
+        } @empty {
+        <mat-list-item role="listitem" class="px-0 text-muted text-center">SIN PORSTOR</mat-list-item>
+        }
+    </mat-list>
+    @if (seace.followup) {
+    <h2 class="mat-title-medium">Observaciones</h2>
+    <p class="text-center">{{ seace.followup.observation || 'SIN OBSERVACIONES' }}</p>
+    } @else {
+    <h2 class="mat-title-medium">Observaciones</h2>
+    <p class="text-center">SIN OBSERVACIONES</p>
+    }
+    <h2 class="mat-title-medium">Descripcion de objeto</h2>
+    <p class="text-center">{{ seace.objectDescription }}</p>
+</div>
+}
+<mat-dialog-actions>
+    <span class="spacer"></span>
+    <button type="button" mat-flat-button mat-dialog-close>VOLVER</button>
+</mat-dialog-actions>

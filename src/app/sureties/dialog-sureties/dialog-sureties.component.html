@@ -1,0 +1,66 @@
+<h2 mat-dialog-title>Fianzas</h2>
+<div mat-dialog-content>
+    <mat-action-list>
+        <h2 class="mat-title-medium">Adelanto directo</h2>
+        @for (surety of $directs(); track surety.id) {
+        <a [href]="'/sureties' + '/' + surety.id + '/edit'" target="_blank" mat-list-item>
+            <span matListItemTitle>{{ surety.suretyTypeLabel }}</span>
+            <span>{{ surety.policyNumber }}</span>
+            <div class="h-100 d-flex align-items-center" matListItemMeta>
+                @if (surety.isPayed) {
+                    <button type="button" mat-icon-button>
+                        <mat-icon>paid</mat-icon>
+                    </button>
+                }
+            </div>
+        </a>
+        } @empty {
+            <mat-list-item class="text-center" role="listitem">
+                <span class="text-muted">NINGUNO</span>
+            </mat-list-item>
+        }
+        <h2 class="mat-title-medium">Adelanto de materiales</h2>
+        @for (surety of $materials(); track surety.id) {
+        <a [href]="'/sureties' + '/' + surety.id + '/edit'" target="_blank" mat-list-item>
+            <span matListItemTitle>{{ surety.suretyTypeLabel }}</span>
+            <span>{{ surety.policyNumber }}</span>
+            <div class="h-100 d-flex align-items-center" matListItemMeta>
+                @if (surety.isPayed) {
+                    <button type="button" mat-icon-button>
+                        <mat-icon>paid</mat-icon>
+                    </button>
+                }
+            </div>
+        </a>
+        } @empty {
+            <mat-list-item class="text-center" role="listitem">
+                <span class="text-muted">NINGUNO</span>
+            </mat-list-item>
+        }
+        <h2 class="mat-title-medium">Fiel cumplimiento</h2>
+        @for (surety of $compliances(); track surety.id) {
+            <a [href]="'/sureties' + '/' + surety.id + '/edit'" target="_blank" mat-list-item>
+                <span matListItemTitle>{{ surety.suretyTypeLabel }}</span>
+                <span>{{ surety.policyNumber }}</span>
+                <div class="h-100 d-flex align-items-center" matListItemMeta>
+                    @if (surety.isPayed) {
+                        <button type="button" mat-icon-button>
+                            <mat-icon>paid</mat-icon>
+                        </button>
+                    }
+                </div>
+            </a>
+        } @empty {
+            <mat-list-item class="text-center" role="listitem">
+                <span class="text-muted">NINGUNO</span>
+            </mat-list-item>
+        }
+    </mat-action-list>
+</div>
+<mat-dialog-actions>
+    <button type="button" (click)="onCreateSurety()" mat-flat-button mat-dialog-close color="primary">
+        NUEVA FIANZA
+    </button>
+    <span class="spacer"></span>
+    <button type="button" mat-raised-button mat-dialog-close color="primary">VOLVER</button>
+</mat-dialog-actions>

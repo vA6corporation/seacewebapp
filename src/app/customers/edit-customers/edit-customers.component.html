@@ -1,0 +1,51 @@
+<div class="container py-4">
+    <form (ngSubmit)="onSubmit()" [formGroup]="formGroup" autocomplete="off">
+        <mat-form-field appearance="fill">
+            <mat-label>Usuario asignado</mat-label>
+            <mat-select formControlName="assignedUserId">
+                <mat-option [value]="null">NINGUNO</mat-option>
+                @for (user of $users(); track user.id) {
+                <mat-option [value]="user.id">{{ user.name | uppercase }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Tipo de documento</mat-label>
+            <mat-select formControlName="documentType">
+                <mat-option value="RUC">RUC</mat-option>
+                <mat-option value="DNI">DNI</mat-option>
+                <mat-option value="CE">CE</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Documento</mat-label>
+            <input type="email" matInput formControlName="document">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Nombres/Razon social</mat-label>
+            <input type="text" matInput formControlName="name">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input type="email" matInput formControlName="email" autocomplete="none">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Celular</mat-label>
+            <input type="text" matInput formControlName="phone">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Direccion</mat-label>
+            <input type="text" matInput formControlName="address">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Consorcio</mat-label>
+            <input type="text" matInput formControlName="partnershipName">
+        </mat-form-field>
+        <div class="d-flex">
+            <span class="spacer"></span>
+            <button type="button" mat-raised-button color="primary" routerLink="/customers">CANCELAR</button>
+            <div class="divider"></div>
+            <button type="submit" [disabled]="$isLoading()" mat-flat-button color="primary">GUARDAR</button>
+        </div>
+    </form>
+</div>

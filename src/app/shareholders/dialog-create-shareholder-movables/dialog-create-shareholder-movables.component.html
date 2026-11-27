@@ -1,0 +1,35 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" autocomplete="off">
+    <h2 mat-dialog-title>Nuevo bien mueble</h2>
+    <div mat-dialog-content>
+        <mat-form-field appearance="fill">
+            <mat-label>Descripcion</mat-label>
+            <input type="text" matInput formControlName="description">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Precio</mat-label>
+            <input type="number" matInput formControlName="price">
+        </mat-form-field>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isPawn">
+                Es prenda
+            </mat-slide-toggle>
+        </div>
+        <mat-form-field appearance="fill">
+            <mat-label>Valor de prenda</mat-label>
+            <input type="text" matInput formControlName="pricePawn">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Deuda relacionada</mat-label>
+            <input type="text" matInput formControlName="debt">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Banco o financiera</mat-label>
+            <input type="text" matInput formControlName="financier">
+        </mat-form-field>
+    </div>
+    <mat-dialog-actions>
+        <span class="spacer"></span>
+        <button type="button" mat-raised-button mat-dialog-close color="primary">VOLVER</button>
+        <button type="submit" mat-flat-button color="primary">GUARDAR</button>
+    </mat-dialog-actions>
+</form>

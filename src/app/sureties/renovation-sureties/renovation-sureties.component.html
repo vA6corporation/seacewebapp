@@ -1,0 +1,106 @@
+<div class="container">
+    <form [formGroup]="formGroup" autocomplete="off">
+        <div class="d-flex">
+            <mat-form-field appearance="fill">
+                <mat-label>Tipo de fianza</mat-label>
+                <mat-select formControlName="suretyType" (selectionChange)="onSuretyChange()">
+                    <mat-option value="">TODAS LAS FIANZA</mat-option>
+                    <mat-option value="GAMF">ADELANTO DE MATERIALES</mat-option>
+                    <mat-option value="GADF">ADELANTO DIRECTO</mat-option>
+                    <mat-option value="GFCF">FIEL CUMPLIMIENTO</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </form>
+    <div class="mat-elevation-z2">
+        <table mat-table [dataSource]="$dataSource()" class="w-100">
+            <ng-container matColumnDef="suretyTypeLabel">
+                <th mat-header-cell *matHeaderCellDef>Tipo de fianza</th>
+                <td mat-cell *matCellDef="let element">{{ element.suretyTypeLabel }}</td>
+            </ng-container>
+            <ng-container matColumnDef="partnership">
+                <th mat-header-cell *matHeaderCellDef>Consorcio</th>
+                <td mat-cell *matCellDef="let element" [ngClass]="{ 'text-muted': !element.partnership }">
+                    {{ element.partnership?.name || 'NINGUNO' | uppercase }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="business">
+                <th mat-header-cell *matHeaderCellDef>Empresa</th>
+                <td mat-cell *matCellDef="let element" class="truncate-cell">
+                    {{ element.business.name | uppercase }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="financier">
+                <th mat-header-cell *matHeaderCellDef>Aseguradora</th>
+                <td mat-cell *matCellDef="let element" class="truncate-cell">
+                    {{ element.financier.name | uppercase }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="policyNumber">
+                <th mat-header-cell *matHeaderCellDef>N° de poliza</th>
+                <td mat-cell *matCellDef="let element">{{ element.policyNumber }}</td>
+            </ng-container>
+            <ng-container matColumnDef="startDate">
+                <th mat-header-cell *matHeaderCellDef>Fecha de inicio</th>
+                <td mat-cell *matCellDef="let element">{{ element.startAt | date }}</td>
+            </ng-container>
+            <ng-container matColumnDef="endDate">
+                <th mat-header-cell *matHeaderCellDef>Fecha de cuplimiento</th>
+                <td mat-cell *matCellDef="let element">{{ element.endAt | date }}</td>
+            </ng-container>
+            <ng-container matColumnDef="price">
+                <th mat-header-cell *matHeaderCellDef>Suma asegurada</th>
+                <td mat-cell *matCellDef="let element">{{ element.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="observation">
+                <th mat-header-cell *matHeaderCellDef>Observaciones</th>
+                <td mat-cell *matCellDef="let element" [ngClass]="{ 'text-muted': !element.observation}">{{ element.observation || 'NINGUNO' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef></th>
+                <td mat-cell *matCellDef="let element" width="160" class="text-right">
+                    @if (element.isPayed) {
+                        <button type="button" mat-icon-button>
+                            <mat-icon>paid</mat-icon>
+                        </button>
+                    }
+                    @if (element.isEmition) {
+                        <button type="button" mat-icon-button>
+                            <mat-icon>looks_one</mat-icon>
+                        </button>
+                    }
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                    <mat-menu #menu="matMenu" xPosition="before">
+                        <a [routerLink]="['/sureties', 'create']" [queryParams]="{ tenderId: element.tenderId, suretyType: element.suretyType }" mat-menu-item>
+                            <mat-icon>restore-page</mat-icon>
+                            <span>Renovar</span>
+                        </a>
+                        <button type="button" (click)="onDetail(element.id)" mat-menu-item>
+                            <mat-icon>info</mat-icon>
+                            <span>Detalles</span>
+                        </button>
+                        <a [routerLink]="['/sureties', element.id, 'edit']" mat-menu-item>
+                            <mat-icon>edit</mat-icon>
+                            <span>Editar</span>
+                        </a>
+                        <button type="button" (click)="onDelete(element.id)" mat-menu-item>
+                            <mat-icon>archive</mat-icon>
+                            <span>Archivar</span>
+                        </button>
+                    </mat-menu>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" [style.background]="row.colorCode">
+            </tr>
+        </table>
+
+        <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" [pageIndex]="pageIndex"
+            [length]="$length()" (page)="handlePageEvent($event)" showFirstLastButtons></mat-paginator>
+    </div>
+</div>

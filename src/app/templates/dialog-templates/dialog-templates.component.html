@@ -1,0 +1,215 @@
+<h2 mat-dialog-title>Formatos</h2>
+<div mat-dialog-content>
+    <mat-accordion>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Cesce</mat-panel-title>
+            </mat-expansion-panel-header>
+            <a [href]="[ baseUrl + 'templatesCesce/basicConfidentialInformation/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3 mt-3">
+                INFORMACION CONFIDENCIAL BASICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesCesce/basicConfidentialInformationBusiness/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                INFORMACIÓN CONSOLIDADA EMPRESA CONSORCIADA
+            </a>
+            <a [href]="[ baseUrl + 'templatesCesce/affidavitOfOriginOfFunds/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION JURADA DE ORIGEN DE FONDOS
+            </a>
+            <a [href]="[ baseUrl + 'templatesCesce/specificExperienceOfEachConsorciate/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                RELACION DE OBRAS EN EJECUCION A LA FECHA
+            </a>
+            <a [href]="[ baseUrl + 'templatesCesce/patrimonialRelationshipOfNaturalPerson/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                RELACION PATRIMONIAL DE PERSONA NATURAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesCesce/specificExperienceOfEachConsorciateCompleted/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                EXPERIENCIA ESPECIFICA DE CADA CONSORCIADO EN OBRAS
+            </a>
+            @if (template.partnership) {
+            <a [href]="[ baseUrl + 'templatesCesce/consortiunConsolidatedInformation/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                INFORMACION CONSOLIDADA CONSORCIO
+            </a>
+            } @else {
+            <a href="#" mat-flat-button disabled color="primary" class="w-100 mb-3">
+                INFORMACION CONSOLIDADA CONSORCIO
+            </a>
+            }
+            <a [href]="[ baseUrl + 'templatesCesce/customerDueDeligenceLegalEntity/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CONOCIMIENTO DEL CLIENTE PERSONA JURIDICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesCesce/naturalPersonGeneralRegime/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CONOCIMIENTO DEL CLIENTE PERSONA NATURAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesCesce/swornStatementOfAssets/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION JURADA DE BIENES
+            </a>
+            <a [href]="[ baseUrl + 'templatesCesce/guaranteeLettherGoo/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CARTA FIANZA GOO
+            </a>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Crecer</mat-panel-title>
+            </mat-expansion-panel-header>
+            <a [href]="[ baseUrl + 'templatesCrecer/basicInformation/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3 mt-3">
+                INFORMACIÓN BASICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesCrecer/swornDeclarationOfOriginOfFunds/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION JURADA DE ORIGEN DE FONDOS PERSONA JURIDICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesCrecer/swornAssetsDeclaration/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACIÓN JURADA PATRIMONIAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesCrecer/dueDiligenceFormTwo/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                FORMULARIO DE DEBIDA DILIGENCIA
+            </a>
+            <a [href]="[ baseUrl + 'templatesCrecer/experienceOfEachConsortiateInWorks/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                EXPERIENCIA DE CADA CONSORCIADO EN OBRAS
+            </a>
+            <a [href]="[ baseUrl + 'templatesCrecer/worksInProgress/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                OBRAS EN EJECUCION
+            </a>
+            <a [href]="[ baseUrl + 'templatesCrecer/tableOfCurrentDepositsOfEachConsortiate/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CUADRO DE FIANZAS VIGENTES DE CADA CONSORCIADO
+            </a>
+            <a [href]="[ baseUrl + 'templatesCrecer/IssueRequest/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                SOLICITUD DE EMISIÓN
+            </a>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel hidetoggle>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Mapfre</mat-panel-title>
+            </mat-expansion-panel-header>
+            <a [href]="[ baseUrl + 'templatesMapfre/letterInstructions/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CARTA DE INSTRUCCIONES PERSONA JURIDICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesMapfre/addendumGeneralConditions/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                ADDENDUM A LAS CONDICIONES GENERALES
+            </a>
+            <a [href]="[ baseUrl + 'templatesMapfre/swornStatementObligedSubjects/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACIÓN JURADA DE SUJETOS OBLIGADOS
+            </a>
+            <a [href]="[ baseUrl + 'templatesMapfre/willPay/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                PAGARE
+            </a>
+            <a [href]="[ baseUrl + 'templatesMapfre/suretyFinanceUnit/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                UNIDAD DE CAUCIONES Y FIANZAS
+            </a>
+            <a [href]="[ baseUrl + 'templatesMapfre/warrantyRequest/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                SOLICITUD DE GARANTIAS
+            </a>
+            <a [href]="[ baseUrl + 'templatesMapfre/legalEntityClientFile/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                FICHA CLIENTE PERSONA JURIDICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesMapfre/legalClientProfile/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                PERFIL DEL CLIENTE - PERSONA JURIDICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesMapfre/backlogWorks/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                BACKLOG DE OBRAS/SERVICIOS
+            </a>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel hidetoggle>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Insur</mat-panel-title>
+            </mat-expansion-panel-header>
+            <a [href]="[ baseUrl + 'templatesInsur/swornDeclaration/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION JURADA
+            </a>
+            <a [href]="[ baseUrl + 'templatesInsur/statePatrimonialSituation/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                ESTADO DE SITUACION PATRIMONIAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesInsur/customerCardPjGuarantee/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                FICHA CLIENTE PERSONA JURIDICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesInsur/suretyInsurance/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                SOLICITUD SEGURO DE CAUCION</a>
+            <a [href]="[ baseUrl + 'templatesInsur/tableCautions/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CAUCIONES Y/O FIANZAS VIGENTES EN EL SISTEMA FINANCIERO
+            </a>
+            <a [href]="[ baseUrl + 'templatesInsur/specificWorksExperience/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                EXPERIENCIA ESPECIFICA DE OBRAS
+            </a>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel hidetoggle>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Avla</mat-panel-title>
+            </mat-expansion-panel-header>
+            <a [href]="[ baseUrl + 'templatesAvla/issuanceRequest/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                SOLICITUD DE EMISION OBRAS
+            </a>
+            <a [href]="[ baseUrl + 'templatesAvla/basicConsortiumSheet/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                FICHA BASICA DE CONSORCIO
+            </a>
+            <a [href]="[ baseUrl + 'templatesAvla/basicCustomerCardLegalEntity/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                FICHA BASICA CLIENTE PERSONA JURIDICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesAvla/basicCustomerCardNaturalPerson/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                FICHA BASICA CLIENTE PERSONA NATURAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesAvla/declarationExperienceWorks/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION DE EXPERIENCIA EN OBRAS
+            </a>
+            <a [href]="[ baseUrl + 'templatesAvla/individualPatrimonialSworn/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION JURADA PATRIMONIAL INDIVIDUAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesAvla/corporateAssetsSworn/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION JURADA PATRIMONIAL CORPORATIVA
+            </a>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel hidetoggle>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Liberty</mat-panel-title>
+            </mat-expansion-panel-header>
+            <a [href]="[ baseUrl + 'templatesLiberty/issuanceRequest/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                SOLICITUD DE EMISION
+            </a>
+            <a [href]="[ baseUrl + 'templatesLiberty/swornDeclaration/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION JURADA
+            </a>
+            <a [href]="[ baseUrl + 'templatesLiberty/equityDeclarationn/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION PATRIMONIAL DE BIENES P.NATURAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesLiberty/equityDeclarationj/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION PATRIMONIAL DE BIENES P.JURIDICA
+            </a>
+            <a [href]="[ baseUrl + 'templatesLiberty/antiCorruption/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CERTIFICACIÓN ANTICORRUPCION
+            </a>
+            <a [href]="[ baseUrl + 'templatesLiberty/commercialFile/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                FICHA COMERCIAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesLiberty/backlog/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                BACKLOG
+            </a>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel hidetoggle>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Nacional</mat-panel-title>
+            </mat-expansion-panel-header>
+            <a [href]="[ baseUrl + 'templatesNational/guaranteeLettherGoo/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CARTA FIANZA GOO
+            </a>
+            <a [href]="[ baseUrl + 'templatesNational/swornDeclaration/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                DECLARACION JURADA
+            </a>
+            <a [href]="[ baseUrl + 'templatesNational/patrimonialRelationship/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                RELACION PATRIMONIAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesNational/letterNationalAffiliation/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CARTA DE VINCULACION NACIONAL
+            </a>
+            <a [href]="[ baseUrl + 'templatesNational/customerKnowledge/' + template.id ]" mat-flat-button color="primary" class="w-100 mb-3">
+                CONOCIMIENTO DEL CLIENTE
+            </a>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <div class="mb-3"></div>
+</div>
+<mat-dialog-actions>
+    <span class="spacer"></span>
+    <button mat-flat-button mat-dialog-close>VOLVER</button>
+</mat-dialog-actions>

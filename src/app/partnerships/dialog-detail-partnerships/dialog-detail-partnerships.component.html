@@ -1,0 +1,54 @@
+@let partnership = $partnership();
+<h2 mat-dialog-title>Detailles de consorcio</h2>
+<div mat-dialog-content>
+    @if (partnership) {
+    <mat-list role="list">
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Razon social</span>
+            <span>{{ partnership.name }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>N° de RUC</span>
+            <span>{{ partnership.document }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Email</span>
+            <span>{{ partnership.email || 'NINGUNO' }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Celular</span>
+            <span>{{ partnership.phone || 'NINGUNO' }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Operador tributario</span>
+            <span>{{ partnership.business?.name }}</span>
+        </mat-list-item>
+    </mat-list>
+    <hr class="mb-4">
+    <b>Representante legal</b>
+    <mat-list role="list">
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Nombre</span>
+            <span>{{ partnership.representativeName }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Documento</span>
+            <span>{{ partnership.representativeDocumentType }}: {{ partnership.representativeDocument }}</span>
+        </mat-list-item>
+    </mat-list>
+    <hr class="mb-4">
+    <b>Consorsiados</b>
+    <mat-list role="list">
+        @for (partnershipItem of partnership.partnershipItems; track $index) {
+        <mat-list-item role="listitem">
+            <span matListItemTitle>{{ partnershipItem.business.name }}</span>
+            <span>RUC: {{ partnershipItem.business.document }}</span>
+        </mat-list-item>
+        }
+    </mat-list>
+    }
+</div>
+<mat-dialog-actions>
+    <span class="spacer"></span>
+    <button type="button" mat-flat-button mat-dialog-close color="primary">VOLVER</button>
+</mat-dialog-actions>

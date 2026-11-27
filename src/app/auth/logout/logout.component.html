@@ -1,0 +1,9 @@
+<section class="container">
+    <h2 class="text-center mat-title-medium">{{ $user().name }}</h2>
+    <p class="text-muted text-center">{{ $user().email }}</p>
+    <div class="mx-2">
+        <button type="submit" mat-flat-button color="primary" class="w-100" (click)="onLogout()">
+            CERRAR SESION
+        </button>
+    </div>
+</section>

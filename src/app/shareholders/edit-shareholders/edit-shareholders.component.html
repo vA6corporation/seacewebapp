@@ -1,0 +1,237 @@
+<div class="container">
+    <form (ngSubmit)="onSubmit()" [formGroup]="formGroup" autocomplete="off">
+        <mat-form-field appearance="fill">
+            <mat-label>Tipo de Documento</mat-label>
+            <mat-select formControlName="documentType">
+                <mat-option value="RUC">RUC</mat-option>
+                <mat-option value="DNI">DNI</mat-option>
+                <mat-option value="CE">CE</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>N° de Documento</mat-label>
+            <input type="text" matInput formControlName="document" [maxlength]="maxlength">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Nombres/Razon Social</mat-label>
+            <input type="text" matInput formControlName="name">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Nacionalidad</mat-label>
+            <input type="text" matInput formControlName="nationality">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Genero</mat-label>
+            <mat-select formControlName="gender">
+                <mat-option value="MASCULINO">MASCULINO</mat-option>
+                <mat-option value="FEMENINO">FEMENINO</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Estado civil</mat-label>
+            <mat-select formControlName="maritalStatus">
+                <mat-option value="SOLTERO">SOLTERO</mat-option>
+                <mat-option value="VIUDO">VIUDO</mat-option>
+                <mat-option value="SEPARADO">SEPARADO</mat-option>
+                <mat-option value="CASADO">CASADO</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="separateProperty">Bienes separados</mat-slide-toggle>
+        </div>
+        <mat-form-field appearance="fill">
+            <mat-label>Estudios</mat-label>
+            <mat-select formControlName="academicDegree">
+                <mat-option value="PRIMARIA">PRIMARIA</mat-option>
+                <mat-option value="SECUNDARIA">SECUNDARIA</mat-option>
+                <mat-option value="TECNICO">TECNICO</mat-option>
+                <mat-option value="UNIVERSITARIA">UNIVERSITARIA</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Porcentaje</mat-label>
+            <input type="number" matInput formControlName="percent">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input type="email" matInput formControlName="email">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Pais de Origen</mat-label>
+            <input type="text" matInput formControlName="countryOrigin" autocomplete="nope">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Direccion de Residencia</mat-label>
+            <input type="text" matInput formControlName="addressResidence" autocomplete="nope">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Pais de Residencia</mat-label>
+            <input type="text" matInput formControlName="countryResidence" autocomplete="nope">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Distrito de Residencia</mat-label>
+            <input type="text" matInput formControlName="districtResidence">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Provincia de Residencia</mat-label>
+            <input type="text" matInput formControlName="provinceResidence" autocomplete="nope">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Departamento de Residencia</mat-label>
+            <input type="text" matInput formControlName="departmentResidence">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Precio de alquiler</mat-label>
+            <input type="number" matInput formControlName="rentalPriceResidence">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Fecha de nacimiento</mat-label>
+            <input matInput [matDatepicker]="birthDatePicker" formControlName="birthDate">
+            <mat-datepicker-toggle matSuffix [for]="birthDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #birthDatePicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Celular</mat-label>
+            <input type="text" matInput formControlName="phone">
+        </mat-form-field>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isPep">
+                Representante legal es PEP
+            </mat-slide-toggle>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isFamilyPep">
+                Representante legal es familiar de PEP
+            </mat-slide-toggle>
+        </div>
+        <mat-form-field appearance="fill">
+            <mat-label>Institución (Si es PEP)</mat-label>
+            <input type="text" matInput formControlName="pepInstitution">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Cargo (Si es PEP)</mat-label>
+            <input type="text" matInput formControlName="pepPosition">
+        </mat-form-field>
+
+        <h2 class="mat-title-medium">Conyuge</h2>
+        <mat-form-field appearance="fill">
+            <mat-label>Tipo de Documento</mat-label>
+            <mat-select formControlName="spouseDocumentType">
+                <mat-option value="RUC">RUC</mat-option>
+                <mat-option value="DNI">DNI</mat-option>
+                <mat-option value="CE">CE</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>N° de Documento</mat-label>
+            <input type="text" matInput formControlName="spouseDocument" [maxlength]="maxlength">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Nombres/Razon Social</mat-label>
+            <input type="text" matInput formControlName="spouseName">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Nacionalidad</mat-label>
+            <input type="text" matInput formControlName="spouseNationality">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Estado civil</mat-label>
+            <mat-select formControlName="spouseMaritalStatus">
+                <mat-option value="SOLTERO">SOLTERO</mat-option>
+                <mat-option value="VIUDO">VIUDO</mat-option>
+                <mat-option value="SEPARADO">SEPARADO</mat-option>
+                <mat-option value="CASADO">CASADO</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Fecha de nacimiento</mat-label>
+            <input matInput [matDatepicker]="spouseBirthDatePicker" formControlName="spouseBirthDate">
+            <mat-datepicker-toggle matSuffix [for]="spouseBirthDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #spouseBirthDatePicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Profesion</mat-label>
+            <input type="text" matInput formControlName="spouseProfessionOccupation">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Genero</mat-label>
+            <mat-select formControlName="spouseGender">
+                <mat-option value="MASCULINO">MASCULINO</mat-option>
+                <mat-option value="FENENINO">FEMENINO</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+
+        <div class="pb-3"></div>
+        <mat-list class="mb-3">
+            <h2 class="mat-title-medium">Bienes inmuebles</h2>
+            @for (shareholderImmovable of shareholderImmovables; track $index; let i = $index) {
+            <mat-list-item>
+                <span matListItemTitle>{{ shareholderImmovable.description | uppercase }}</span>
+                <span matListItemLine>Ubicacion: {{ shareholderImmovable.location }} / Area del terreno: {{ shareholderImmovable.landArea }} / Area de construccion: {{ shareholderImmovable.constructionArea }} / Valor comercial: {{ shareholderImmovable.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} / Es hipoteca: {{ shareholderImmovable.isMortgage ? 'SI' : 'NO' }} / Valor de hipoteca: {{ (shareholderImmovable.mortgagePrice || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
+                <span>Valor de deuda: {{ (shareholderImmovable.debt || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} / Es herencia familiar: {{ shareholderImmovable.isFamilyHeritage ? 'SI' : 'NO' }} / Financiera: {{ shareholderImmovable.financier || 'NINGUNO' }}</span>
+                <div matListItemMeta class="py-3">
+                    <button type="button" mat-icon-button (click)="onRemoveShareholderImmovable(i)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </mat-list-item>
+            }
+        </mat-list>
+        <button type="button" mat-flat-button color="primary" class="w-100 mb-3" [disabled]="$isLoading()"
+            (click)="onDialogCreateShareholderImmovables()">
+            AGREGAR BIEN INMUEBLE
+        </button>
+
+        <div class="pb-3"></div>
+        <mat-list class="mb-3">
+            <h2 class="mat-title-medium">Bienes muebles</h2>
+            @for (shareholderMovable of shareholderMovables; track $index; let i = $index) {
+            <mat-list-item>
+                <span matListItemTitle>{{ shareholderMovable.description | uppercase }}</span>
+                <span>Precio: {{ shareholderMovable.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} / Es prenda: {{ shareholderMovable.isPawn ? 'SI' : 'NO' }} / Valor de prenda: {{ shareholderMovable.pricePawn.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} / Deuda relacionada: {{ shareholderMovable.debt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} / Financiera: {{ shareholderMovable.financier || 'NINGUNO' }}</span>
+                <div matListItemMeta class="py-3">
+                    <button type="button" mat-icon-button (click)="onRemoveShareholderMovable(i)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </mat-list-item>
+            }
+        </mat-list>
+        <button type="button" mat-flat-button color="primary" class="w-100 mb-3" [disabled]="$isLoading()"
+            (click)="onDialogCreateShareholderMovables()">
+            AGREGAR BIEN MUEBLE
+        </button>
+
+        <div class="pb-3"></div>
+        <mat-list class="mb-3">
+            <h2 class="mat-title-medium">Ingresos</h2>
+            @for (shareholderIncome of shareholderIncomes; track $index; let i = $index) {
+            <mat-list-item>
+                <span matListItemTitle>{{ shareholderIncome.source | uppercase }}</span>
+                <span>Model: {{ shareholderIncome.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
+                <div matListItemMeta class="py-3">
+                    <button type="button" mat-icon-button (click)="onRemoveShareholderIncome(i)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </mat-list-item>
+            }
+        </mat-list>
+        <button type="button" mat-flat-button color="primary" class="w-100 mb-3" [disabled]="$isLoading()"
+            (click)="onDialogCreateShareholderIncomes()">
+            AGREGAR INGRESO
+        </button>
+
+        <div class="d-flex">
+            <span class="spacer"></span>
+            <button type="button" mat-raised-button color="primary" routerLink="/shareholders">
+                CANCELAR
+            </button>
+            <div class="divider"></div>
+            <button type="submit" [disabled]="$isLoading()" mat-flat-button color="primary">
+                GUARDAR
+            </button>
+        </div>
+    </form>
+</div>

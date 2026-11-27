@@ -1,0 +1,53 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" autocomplete="off">
+    <h2 mat-dialog-title>Nuevo bien inmueble</h2>
+    <div mat-dialog-content>
+        <mat-form-field appearance="fill">
+            <mat-label>Descripcion</mat-label>
+            <input type="text" matInput formControlName="description">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Ubicacion</mat-label>
+            <input type="text" matInput formControlName="location">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Area del terreno</mat-label>
+            <input type="number" matInput formControlName="landArea">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Area de contruccion</mat-label>
+            <input type="number" matInput formControlName="constructionArea">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Valor comercial</mat-label>
+            <input type="number" matInput formControlName="price">
+        </mat-form-field>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isMortgage">
+                Es hipoteca
+            </mat-slide-toggle>
+        </div>
+        <mat-form-field appearance="fill">
+            <mat-label>Valor de hipoteca</mat-label>
+            <input type="number" matInput formControlName="mortgagePrice">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Valor de deuda</mat-label>
+            <input type="number" matInput formControlName="debt">
+        </mat-form-field>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isFamilyHeritage">
+                Es herencia familiar
+            </mat-slide-toggle>
+        </div>
+        <mat-form-field appearance="fill">
+            <mat-label>Banco o financiera</mat-label>
+            <input type="text" matInput formControlName="financier">
+        </mat-form-field>
+    </div>
+    <mat-dialog-actions>
+        <span class="spacer"></span>
+        <button type="button" mat-raised-button mat-dialog-close color="primary">VOLVER</button>
+        <button type="submit" mat-flat-button color="primary">GUARDAR</button>
+    </mat-dialog-actions>
+</form>
+

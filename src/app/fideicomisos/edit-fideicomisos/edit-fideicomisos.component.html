@@ -1,0 +1,85 @@
+@let tender = $tender();
+@let partnership = $partnership();
+@let business = $business();
+@let assignedUser = $assignedUser();
+@let beneficiary = $beneficiary();
+<div class="container">
+    <h2 class="text-center text-uppercase">{{ tender?.objectDescription }}</h2>
+    <div>{{ tender?.code }}</div>
+    <h2 class="mat-title-medium text-center">{{ partnership?.name }}</h2>
+    <h2 class="mat-title-medium text-center">{{ business?.name }}</h2>
+    <span class="mat-divider mb-3"></span>
+    <h2 class="mat-title-medium text-center">{{ beneficiary?.name || 'SIN BENEFICIARIO' }}</h2>
+    <h2 class="mat-title-medium text-center text-muted mb-3">{{ assignedUser?.name }}</h2>
+    <div class="text-center mb-3">
+        <button type="button" (click)="onAttachFileLocal(fideicomisoFileType.CONTRATO)" [disabled]="$isLoading()" mat-flat-button
+            color="primary">CONTRATO</button>
+        <div class="divider"></div>
+        <button type="button" (click)="onAttachFileLocal(fideicomisoFileType.PAGO)" [disabled]="$isLoading()" mat-flat-button
+            color="primary">PAGO</button>
+        <div class="divider"></div>
+        <button type="button" (click)="onAttachFileLocal(fideicomisoFileType.CRONOGRAMA)" [disabled]="$isLoading()" mat-flat-button
+            color="primary">CRONOGRAMA</button>
+    </div>
+    <form (ngSubmit)="onSubmit()" [formGroup]="formGroup" autocomplete="off">
+        <mat-form-field appearance="fill">
+            <mat-label>Observaciones</mat-label>
+            <input type="text" matInput formControlName="observation">
+        </mat-form-field>
+        <div formGroupName="financier">
+            <mat-form-field appearance="fill">
+                <mat-label>Aseguradora</mat-label>
+                <input type="text" matInput formControlName="name" (click)="onDialogSearchFinanciers()" readonly>
+            </mat-form-field>
+        </div>
+        <mat-form-field appearance="fill">
+            <mat-label>N° de poliza</mat-label>
+            <input type="text" matInput formControlName="policyNumber">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Fecha de inicio</mat-label>
+            <input matInput [matDatepicker]="startDatePicker" formControlName="startAt">
+            <mat-datepicker-toggle matSuffix [for]="startDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #startDatePicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Fecha de cumplimiento</mat-label>
+            <input matInput [matDatepicker]="endDatePicker" formControlName="endAt">
+            <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #endDatePicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Suma asegurada</mat-label>
+            <input type="number" matInput formControlName="price">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Garantia</mat-label>
+            <input type="number" matInput formControlName="guarantee">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Pagare</mat-label>
+            <input type="number" matInput formControlName="pagare">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Prima</mat-label>
+            <input type="number" matInput formControlName="prima">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Comision</mat-label>
+            <input type="number" matInput formControlName="commission">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Moneda</mat-label>
+            <mat-select formControlName="currencyCode">
+                <mat-option value="PEN">PEN</mat-option>
+                <mat-option value="USD">USD</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div class="d-flex">
+            <span class="spacer"></span>
+            <button type="button" mat-raised-button color="primary" routerLink="/fideicomisos">CANCELAR</button>
+            <div class="divider"></div>
+            <button type="submit" [disabled]="$isLoading()" mat-flat-button color="primary">GUARDAR</button>
+        </div>
+    </form>
+</div>

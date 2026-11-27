@@ -1,0 +1,72 @@
+<div class="container">
+    <form (ngSubmit)="onSubmit()" [formGroup]="formGroup" autocomplete="off">
+        <mat-form-field appearance="fill">
+            <mat-label>Nombre</mat-label>
+            <input type="text" matInput formControlName="name">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input type="email" matInput formControlName="email">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Contraseña</mat-label>
+            <input [type]="$hide() ? 'password' : 'text'" matInput formControlName="password">
+            <button type="button" mat-icon-button matSuffix (click)="$hide.set(!$hide())" [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="$hide()">
+                <mat-icon>{{ $hide() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+        </mat-form-field>
+        <mat-divider></mat-divider>
+        <div class="mb-3">
+        </div>
+        <div class="mb-3">
+            <span><b>Permisos</b></span>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isSeace">
+                Busqueda
+            </mat-slide-toggle>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isFollowup">
+                Seguimientos
+            </mat-slide-toggle>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isNotification">
+                Notificaciones
+            </mat-slide-toggle>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isBusiness">
+                Empresas
+            </mat-slide-toggle>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isInsurance">
+                Seguros
+            </mat-slide-toggle>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isIso">
+                Isos
+            </mat-slide-toggle>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isReport">
+                Reportes
+            </mat-slide-toggle>
+        </div>
+        <div class="mb-3">
+            <mat-slide-toggle formControlName="isUser">
+                Usuarios
+            </mat-slide-toggle>
+        </div>
+        <div class="d-flex">
+            <span class="spacer"></span>
+            <button type="button" mat-raised-button routerLink="/users" color="primary">CANCELAR</button>
+            <div class="divider"></div>
+            <button type="submit" [disabled]="$isLoading()" mat-flat-button color="primary">GUARDAR</button>
+        </div>
+    </form>
+</div>

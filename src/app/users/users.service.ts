@@ -1,0 +1,69 @@
+import { Injectable } from '@angular/core'
+import { BehaviorSubject, Observable, filter } from 'rxjs'
+import { HttpService } from '../http.service'
+import { UserModel } from './user.model'
+
+@Injectable({
+    providedIn: 'root'
+})
+export class UsersService {
+
+    constructor(
+        private readonly httpService: HttpService,
+    ) { }
+
+    private users$: BehaviorSubject<UserModel[]> | null = null
+
+    getDeletedUsers(): Observable<UserModel[]> {
+        return this.httpService.get('users/deleted')
+    }
+
+    handleUsers(): Observable<UserModel[]> {
+        if (this.users$ === null) {
+            this.users$ = new BehaviorSubject<UserModel[]>([])
+            this.loadUsers()
+        }
+        return this.users$.pipe(filter(e => !!e.length))
+    }
+
+    getUsersByPage(pageIndex: number, pageSize: number): Observable<UserModel[]> {
+        return this.httpService.get(`users/byPage/${pageIndex}/${pageSize}`)
+    }
+
+    getUsersByKey(key: string): Observable<UserModel[]> {
+        return this.httpService.get(`users/byKey/${key}`)
+    }
+
+    loadUsers() {
+        this.httpService.get('users').subscribe(users => {
+            if (this.users$) {
+                this.users$.next(users)
+            }
+        })
+    }
+
+    getCountUsers(): Observable<number> {
+        return this.httpService.get(`users/countUsers`)
+    }
+
+    getUserById(userId: number): Observable<UserModel> {
+        return this.httpService.get(`users/${userId}`)
+    }
+
+    create(user: UserModel): Observable<UserModel> {
+        return this.httpService.post('users', { user })
+    }
+
+    update(user: UserModel, userId: number): Observable<void> {
+        return this.httpService.put(`users/${userId}`, { user })
+    }
+
+    delete(userId: number): Observable<void> {
+        return this.httpService.delete(`users/${userId}`)
+    }
+
+    restore(userId: number): Observable<void> {
+        return this.httpService.delete(`users/restore/${userId}`)
+    }
+
+}

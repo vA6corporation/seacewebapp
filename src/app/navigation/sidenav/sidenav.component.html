@@ -1,0 +1,192 @@
+<div id="sidenav" class="d-flex flex-direction-column justify-content-between h-100">
+    <div class="py-5">
+        @if ($user().isSeace || $user().isAdmin) {
+        <a class="text-center" routerLink="/seaces">
+            <div>
+                <mat-icon>search</mat-icon>
+                <p class="mat-label-small">Busqueda</p>
+            </div>
+        </a>
+        <div class="p-1"></div>
+        }
+        @if ($user().isFollowup || $user().isAdmin) {
+        <a class="text-center" routerLink="/followups">
+            <div>
+                <mat-icon>bookmark</mat-icon>
+                <p class="mat-label-small">Seguimientos</p>
+            </div>
+        </a>
+        <div class="p-1"></div>
+        }
+        @if ($user().isNotification || $user().isAdmin) {
+        <a class="text-center" routerLink="/notifications">
+            <div>
+                <mat-icon>notifications</mat-icon>
+                <p class="mat-label-small">Notificaciones</p>
+            </div>
+        </a>
+        <div class="p-1"></div>
+        }
+        @if ($user().isBusiness || $user().isAdmin) {
+        <a class="text-center wrapper" routerLink="/businesses">
+            <div>
+                <mat-icon>groups</mat-icon>
+                <p class="mat-label-small">Empresas</p>
+            </div>
+        </a>
+        <div class="p-1"></div>
+        }
+
+        @if ($group().planType == 'ENTERPRICE') {
+        @if ($user().isInsurance || $user().isAdmin) {
+        <a class="text-center wrapper-two" routerLink="/customers">
+            <div>
+                <mat-icon>health_and_safety</mat-icon>
+                <p class="mat-label-small">Seguros</p>
+            </div>
+        </a>
+        }
+        @if ($user().isIso || $user().isAdmin) {
+        <div class="p-1"></div>
+        <a class="text-center" routerLink="/isos">
+            <div>
+                <mat-icon>article</mat-icon>
+                <p class="mat-label-small">Isos</p>
+            </div>
+        </a>
+        <div class="p-1"></div>
+        }
+        }
+        @if ($user().isReport || $user().isAdmin) {
+        <a class="text-center" routerLink="/reports">
+            <div>
+                <mat-icon>bar_chart</mat-icon>
+                <p class="mat-label-small">Reportes</p>
+            </div>
+        </a>
+        <div class="p-1"></div>
+        }
+        @if ($user().isUser || $user().isAdmin) {
+            <a class="text-center" routerLink="/users">
+                <div>
+                    <mat-icon>account_box</mat-icon>
+                    <p class="mat-label-small">Usuarios</p>
+                </div>
+            </a>
+        }
+        <div class="drawer">
+            <mat-action-list>
+                <button mat-list-item routerLink="/businesses">
+                    <mat-icon matListItemIcon>groups</mat-icon>
+                    <div matListItemTitle>Empresas</div>
+                </button>
+                <button mat-list-item routerLink="/partnerships">
+                    <mat-icon matListItemIcon>groups</mat-icon>
+                    <div matListItemTitle>Consorcios</div>
+                </button>
+                <button mat-list-item routerLink="/shareholders">
+                    <mat-icon matListItemIcon>groups</mat-icon>
+                    <div matListItemTitle>Accionistas</div>
+                </button>
+                <button mat-list-item routerLink="/beneficiaries">
+                    <mat-icon matListItemIcon>groups</mat-icon>
+                    <div matListItemTitle>Beneficiarios</div>
+                </button>
+                @if ($group().planType == 'ENTERPRICE') {
+                    <button mat-list-item routerLink="/financiers">
+                        <mat-icon matListItemIcon>groups</mat-icon>
+                        <div matListItemTitle>Aseguradoras</div>
+                    </button>
+                    <hr>
+                    <button mat-list-item routerLink="/tenders">
+                        <mat-icon matListItemIcon>folder</mat-icon>
+                        <div matListItemTitle>Obras</div>
+                    </button>
+                    <button mat-list-item routerLink="/sureties">
+                        <mat-icon matListItemIcon>folder</mat-icon>
+                        <div matListItemTitle>Fianzas</div>
+                    </button>
+                    <button mat-list-item routerLink="/fideicomisos">
+                        <mat-icon matListItemIcon>folder</mat-icon>
+                        <div matListItemTitle>Fideicomisos</div>
+                    </button>
+                    <button mat-list-item routerLink="/sureties/renovations">
+                        <mat-icon matListItemIcon>restore-page</mat-icon>
+                        <div matListItemTitle>Renovacion de fianzas</div>
+                    </button>
+                    <button mat-list-item routerLink="/emails">
+                        <mat-icon matListItemIcon>mail</mat-icon>
+                        <div matListItemTitle>Emails enviados</div>
+                    </button>
+                }
+                <hr>
+                <button mat-list-item routerLink="/templates">
+                    <mat-icon matListItemIcon>text_snippet</mat-icon>
+                    <div matListItemTitle>Formatos</div>
+                </button>
+            </mat-action-list>
+        </div>
+        <div class="drawer-two">
+            <mat-action-list>
+                <button mat-list-item routerLink="/customers">
+                    <mat-icon matListItemIcon>groups</mat-icon>
+                    <div matListItemTitle>Clientes</div>
+                </button>
+                <hr>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.CAR }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>CAR</div>
+                </button>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.TREC }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>TREC</div>
+                </button>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.VEHICULAR }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>VEHICULAR</div>
+                </button>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.SOAT }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>SOAT</div>
+                </button>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.SCTR }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>SCTR</div>
+                </button>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.VIDALEY }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>VIDALEY</div>
+                </button>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.SALUD }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>SALUD</div>
+                </button>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.RC }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>RC</div>
+                </button>
+                <button mat-list-item routerLink="/insurances" [queryParams]="{ insuranceType: insuranceType.APERSONALES }">
+                    <mat-icon matListItemIcon>health_and_safety</mat-icon>
+                    <div matListItemTitle>A. PERSONALES</div>
+                </button>
+            </mat-action-list>
+        </div>
+    </div>
+     <div class="py-5">
+        @if ($user().isAdmin) {
+            <a class="text-center" routerLink="/settings">
+                <div>
+                    <mat-icon>settings</mat-icon>
+                    <p class="mat-label-small">Ajustes</p>
+                </div>
+            </a>
+            <div class="p-1"></div>
+        }
+         <a class="text-center" routerLink="/logout">
+             <div>
+                 <mat-icon>logout</mat-icon>
+                 <p class="mat-label-small">Salir</p>
+             </div>
+         </a>
+     </div>
+</div>

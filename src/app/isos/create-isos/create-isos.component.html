@@ -1,0 +1,56 @@
+<div class="container">
+    <div class="text-center mb-3">
+        <button type="button" (click)="onAttachFileLocal(isoFileType.ISO)" [disabled]="$isLoading()" mat-flat-button
+            color="primary">ISO</button>
+        <div class="divider"></div>
+        <button type="button" (click)="onAttachFileLocal(isoFileType.CERTIFICATE)" [disabled]="$isLoading()" mat-flat-button
+            color="primary">CERTIFICADO</button>
+        <div class="divider"></div>
+    </div>
+    <form (ngSubmit)="onSubmit()" [formGroup]="formGroup" autocomplete="off">
+        <mat-form-field appearance="fill">
+            <mat-label>Usuario asignado</mat-label>
+            <mat-select formControlName="assignedUserId">
+                <mat-option [value]="null">NINGUNO</mat-option>
+                @for (user of $users(); track user.id) {
+                    <mat-option [value]="user.id">
+                        {{ user.name | uppercase }}
+                    </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+        <div formGroupName="customer">
+            <mat-form-field appearance="fill">
+                <mat-label>Cliente</mat-label>
+                <input type="text" matInput formControlName="name" (click)="onDialogSearchCustomers()" readonly>
+            </mat-form-field>
+        </div>
+        <mat-form-field appearance="fill">
+            <mat-label>Tipo de iso</mat-label>
+            <mat-select formControlName="isoType">
+                <mat-option [value]="null">NINGUNO</mat-option>
+                @for (isoType of isoTypes; track $index) {
+                    <mat-option [value]="isoType">
+                        {{ isoType }}
+                    </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Fecha de vencimiento</mat-label>
+            <input matInput [matDatepicker]="endDatePicker" formControlName="expirationAt">
+            <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #endDatePicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Observaciones</mat-label>
+            <input type="text" matInput formControlName="observation">
+        </mat-form-field>
+        <div class="d-flex">
+            <span class="spacer"></span>
+            <button type="button" mat-raised-button color="primary" routerLink="/isos">CANCELAR</button>
+            <div class="divider"></div>
+            <button type="submit" [disabled]="$isLoading()" mat-flat-button color="primary">GUARDAR</button>
+        </div>
+    </form>
+</div>

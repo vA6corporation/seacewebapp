@@ -1,0 +1,50 @@
+@let surety = $surety();
+<h2 mat-dialog-title>Detailles de fianza</h2>
+<div mat-dialog-content>
+    @if (surety) {
+    <mat-list role="list">
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Tipo de fianza</span>
+            <span>{{ surety.suretyTypeLabel }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>N° de poliza</span>
+            <span>{{ surety.policyNumber }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Nomenclatura de la obra</span>
+            <span>{{ surety.tender.nomenclature }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Empresa</span>
+            <span>{{ surety.business.name }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Consorcio</span>
+            <span>{{ surety.partnership?.name || 'NINGUNO' }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>Beneficiario</span>
+            <span>{{ surety.beneficiary.name }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+            <span matListItemTitle>F. de registro</span>
+            <span>{{ surety.createdAt | date }}</span>
+        </mat-list-item>
+    </mat-list>
+    <hr class="mb-4">
+    <b>Fianzas relacionadas</b>
+    <mat-list role="list">
+        @for (relationSurety of surety.tender.sureties; track $index) {
+        <mat-list-item role="listitem">
+            <span matListItemTitle>{{ relationSurety.suretyTypeLabel }}</span>
+            <span>{{ relationSurety.policyNumber }}</span>
+        </mat-list-item>
+        }
+    </mat-list>
+    }
+</div>
+<mat-dialog-actions>
+    <span class="spacer"></span>
+    <button type="button" mat-flat-button mat-dialog-close color="primary">VOLVER</button>
+</mat-dialog-actions>

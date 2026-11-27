@@ -1,0 +1,38 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" autocomplete="off">
+    <h2 mat-dialog-title>Nuevo bien mueble</h2>
+    <div mat-dialog-content>
+        <mat-form-field appearance="fill">
+            <mat-label>Descripcion</mat-label>
+            <input type="text" matInput formControlName="description">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Modelo</mat-label>
+            <input type="text" matInput formControlName="model">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Placa</mat-label>
+            <input type="text" matInput formControlName="placa">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Año</mat-label>
+            <input type="number" matInput formControlName="year">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Serie</mat-label>
+            <input type="text" matInput formControlName="serie">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Precio</mat-label>
+            <input type="number" matInput formControlName="price">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Gravamen</mat-label>
+            <input type="number" matInput formControlName="assessment">
+        </mat-form-field>
+    </div>
+    <mat-dialog-actions>
+        <span class="spacer"></span>
+        <button type="button" mat-raised-button mat-dialog-close color="primary">VOLVER</button>
+        <button type="submit" mat-flat-button color="primary">GUARDAR</button>
+    </mat-dialog-actions>
+</form>
